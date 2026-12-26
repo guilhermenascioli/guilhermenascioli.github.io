@@ -47,7 +47,20 @@
     if(a.analysis_error)cons.append(el('p',ai?'Erro na API de IA. Esta foi a última análise realizada pela IA.':'Erro na API de IA. Ainda não há uma análise anterior disponível.','ai-error'));
   }
   $('y').textContent=new Date().getFullYear();
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+  // Reveal as soon as an element enters the viewport, including tall project cards.
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('reveal-pending');
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    }), { threshold: 0 });
+    document.querySelectorAll('.reveal').forEach(element => {
+      element.classList.add('reveal-pending');
+      io.observe(element);
+    });
+  }
   if(!data?.assets?.length){$('dashboard-status').textContent='Dados indisponíveis. Execute atualizar_carteira.bat para gerar a dashboard.';return;}
   $('dashboard-status').textContent=`Dados reais · exportação de ${date(data.generated_at)} · ${data.assets.length} ativos. Atualização por coleta; a cotação pode ser defasada.`;
   data.assets.forEach(a=>{const b=el('button',a.ticker);b.type='button';b.dataset.ticker=a.ticker;b.onclick=()=>show(a);$('tabs').append(b);});show(data.assets[0]);
