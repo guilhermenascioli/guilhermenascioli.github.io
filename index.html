@@ -61,7 +61,8 @@ h2 small{display:block;color:var(--acc);font-size:13px;letter-spacing:2px;text-t
 .contact h2{font-size:clamp(30px,6vw,56px);margin-bottom:18px}
 .contact p{color:var(--mut);margin-bottom:30px}
 footer{padding:26px 0;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal{opacity:1;transform:none;transition:opacity .7s,transform .7s}
+.reveal.reveal-pending{opacity:0;transform:translateY(24px)}
 .reveal.in{opacity:1;transform:none}
 .feat{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:28px;margin-bottom:22px}
 .feat h3{font-size:clamp(22px,4vw,30px);margin:8px 0;letter-spacing:-.5px}
@@ -93,7 +94,8 @@ footer{padding:26px 0;text-align:center;color:var(--mut);font-size:13px;border-t
 .cons b{color:var(--acc);display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
 .disc{font-size:12px;color:var(--mut);margin:14px 0 0}
 @media(max-width:720px){.pc{grid-template-columns:1fr}.about{grid-template-columns:1fr}nav ul{gap:14px;font-size:13px;flex-wrap:wrap;justify-content:flex-end}nav .wrap{height:auto;min-height:60px;gap:16px;padding-top:12px;padding-bottom:12px}.hero{padding-top:70px}}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:720px){#projetos .reveal,#projetos .reveal.reveal-pending{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.reveal,.reveal.reveal-pending{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 .market-details{margin:18px 0}.market-details summary{cursor:pointer;margin-bottom:14px;color:var(--acc)}
 .chart{padding:20px;border:1px solid var(--line);border-radius:14px;margin:20px 0}.chart svg{width:100%;height:auto}.chart .m{color:var(--mut);font-size:12px}
@@ -120,7 +122,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <header class="hero" id="top"><div class="wrap hero-layout"><div class="hero-copy">
 <p class="eyebrow">Dados · Automação · IA</p>
 <h1>Guilherme<br><span>Nascimento.</span></h1>
-<p class="lead">Analytics Engineer em formação prática: pipelines de dados, modelagem dimensional e automações com IA, de São Paulo para onde os dados precisarem chegar.</p>
+<p class="lead">Profissional de dados, CRM e automação, com experiência em administração Salesforce e dados de Global Markets. Construo pipelines, integrações e soluções com IA para conectar tecnologia e negócios.</p>
 <div class="btns"><a class="btn main" href="#projetos">Ver projetos</a><a class="btn" href="#contato">Falar comigo</a></div>
 </div><figure class="hero-portrait"><img src="assets/guilherme-perfil.png" alt="Retrato de Guilherme Nascimento" width="940" height="1672" fetchpriority="high" decoding="async"></figure></div></header>
 
@@ -129,7 +131,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="about reveal">
 <div>
 <p>Sou formado em Sistemas de Informação e direciono minha carreira para dados, automação e inteligência artificial. Minha trajetória começou na Prevent Senior, como jovem aprendiz e depois auxiliar farmacêutico, passou pela atuação como analista de dados freelancer e chegou ao mercado financeiro, no Bradesco BBI.</p>
-<p>No BBI, trabalhei com dados ligados à mesa de operações de Global Markets, incluindo clientes, receita, corretagem, fluxo de mercado, ativos e Research. Atuei na carga, no tratamento e na integração dessas informações com Salesforce, usando Databricks e Azure. Essa experiência aproximou meu trabalho com dados das necessidades do negócio e da rotina do mercado financeiro.</p>
+<p>No Bradesco BBI, fui responsável pela administração do Salesforce de Global Markets, plataforma que centralizava as informações de toda a carteira de clientes da área, além de dados de receita, corretagem, fluxo de mercado, ativos e Research. Minha atuação envolvia governança e qualidade dos dados, gestão de usuários e permissões, relatórios, dashboards e automações.</p>
+<p>Atuei também na carga, no tratamento e na integração de dados entre Databricks, Azure e Salesforce, em contato com as mesas de operações e fornecedores de tecnologia. Essa experiência me permitiu conectar a gestão do CRM e a engenharia de dados às necessidades do negócio no mercado financeiro.</p>
 <p>Hoje, meu foco é aprofundar minha atuação em Analytics Engineering e IA aplicada: construir pipelines confiáveis, organizar dados para análise e automatizar processos. Nos meus projetos, uso Python, SQL e IA generativa para transformar informações em soluções práticas, como a coleta e a análise de notícias financeiras e agentes desenvolvidos com LangChain e LangGraph.</p>
 </div>
 <ul class="facts">
@@ -143,7 +146,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 <h2 class="reveal"><small>Experiência</small>Trajetória</h2>
 <div class="timeline reveal">
 <div class="job"><time>ABR 2025 — JUL 2026</time><h3>CRM Analyst · Data, Automation &amp; AI</h3><em>Bradesco BBI</em>
-<p>Dados de Global Markets: clientes, receita, corretagem, fluxo de mercado, ativos e Research. Databricks como base central, carga e tratamento dos dados, integração com Salesforce, Azure e automações.</p></div>
+<p>Administração do Salesforce de Global Markets e gestão da base de dados de clientes, receita, corretagem, fluxo de mercado, ativos e Research. Governança de CRM, usuários e permissões, relatórios, dashboards, automações e integrações de dados com Databricks e Azure.</p></div>
 <div class="job"><time>SET 2024 — ABR 2025</time><h3>Analista de Dados</h3><em>Freelancer</em></div>
 <div class="job"><time>ANTES DE 2024</time><h3>Jovem Aprendiz → Auxiliar Farmacêutico</h3><em>Prevent Senior</em></div>
 </div></div></section>
